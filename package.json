@@ -1,0 +1,20 @@
+{
+  "name": "maurifood",
+  "version": "1.0.0",
+  "description": "MauriFood - Plateforme de Livraison Mauritanienne (Maquette interactive)",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "websocket": "node websocket.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "keywords": [
+    "delivery",
+    "mauritania",
+    "mockup"
+  ],
+  "author": "",
+  "license": "ISC"
+}

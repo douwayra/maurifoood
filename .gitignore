@@ -1,0 +1,10 @@
+node_modules/
+composer.phar
+.vscode/
+backend/.env
+backend/vendor/
+backend/storage/*.key
+frontend/node_modules/
+frontend/dist/
+*.sqlite
+*.db

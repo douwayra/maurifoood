@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MauriFood - Plateforme de Livraison de Repas en Mauritanie</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Découvrez MauriFood, la première maquette interactive premium de livraison de repas à Nouakchott. Une expérience culinaire 100% mauritanienne.">
+  <meta name="keywords" content="MauriFood, livraison repas Nouakchott, Mauritanie, food delivery, startup Mauritanie">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Demo Control Bar (Persistent on all screens) -->
+  <div class="demo-bar" id="demoBar">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="text-white d-none d-md-block me-3">
+        <small class="text-warning fw-bold"><i class="bi bi-cpu-fill"></i> MODE DÉMO</small>
+      </div>
+      <div class="d-flex justify-content-around w-100">
+        <button class="btn demo-nav-link active" onclick="switchPortal('client')" id="btn-portal-client">
+          <i class="bi bi-shop"></i> <span>Vue Client</span>
+          <span class="badge bg-danger d-none" id="badge-client-alert">Suivi</span>
+        </button>
+        <button class="btn demo-nav-link position-relative" onclick="switchPortal('restaurant')" id="btn-portal-restaurant">
+          <i class="bi bi-egg-fried"></i> <span>Restaurant</span>
+          <span class="badge bg-danger demo-badge d-none" id="badge-restaurant-orders">0</span>
+        </button>
+        <button class="btn demo-nav-link position-relative" onclick="switchPortal('driver')" id="btn-portal-driver">
+          <i class="bi bi-bicycle"></i> <span>Livreur</span>
+          <span class="badge bg-danger demo-badge d-none" id="badge-driver-orders">0</span>
+        </button>
+        <button class="btn demo-nav-link" onclick="switchPortal('admin')" id="btn-portal-admin">
+          <i class="bi bi-shield-lock-fill"></i> <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Container -->
+  <main class="pb-5 mb-5">
+
+    <!-- ========================================== -->
+    <!--              1. CLIENT PORTAL              -->
+    <!-- ========================================== -->
+    <div id="portal-client" class="portal-section">
+      <!-- Client Navigation -->
+      <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-3 shadow-sm">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center" href="#" onclick="showClientHome()">
+            <!-- SVG Logo - MauriFood Flag & Plate Concept -->
+            <svg width="40" height="40" viewBox="0 0 100 100" class="me-2">
+              <circle cx="50" cy="50" r="46" fill="#006633" />
+              <!-- Golden crescent -->
+              <path d="M 50,22 A 28,28 0 0,0 50,78 A 24,24 0 0,1 50,22 Z" fill="#D4AF37" />
+              <!-- Fork & Spoon crossed in gold -->
+              <path d="M 43,45 C 41,43 37,45 35,47 L 27,55 C 25,57 25,60 27,62 L 38,73 C 40,75 43,75 45,73 L 53,65 C 55,63 57,59 55,57 Z" fill="#FFFFFF" opacity="0.3"/>
+              <!-- Golden star -->
+              <polygon points="50,27 52,32 58,32 53,36 55,41 50,38 45,41 47,36 42,32 48,32" fill="#D4AF37" />
+              <!-- Inner platter details -->
+              <circle cx="50" cy="50" r="14" fill="none" stroke="#D4AF37" stroke-width="2"/>
+              <circle cx="50" cy="50" r="8" fill="#D4AF37"/>
+            </svg>
+            <span class="fs-4 fw-extrabold text-mauri-green">Mauri<span class="text-mauri-gold">Food</span></span>
+          </a>
+
+          <!-- Location Selector -->
+          <div class="d-flex align-items-center ms-lg-4 me-auto">
+            <i class="bi bi-geo-alt-fill text-mauri-green me-2"></i>
+            <select class="form-select border-0 bg-light fw-600 rounded-pill py-2" id="client-district-selector" onchange="updateDeliveryFee()">
+              <!-- Filled dynamically by JavaScript -->
+            </select>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-mauri-primary rounded-pill px-4" onclick="toggleCart()">
+              <i class="bi bi-bag-fill me-2"></i> Panier (<span id="nav-cart-count">0</span>)
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Client Sub-view: Home -->
+      <div id="client-view-home" class="client-subview container mt-4">
+        
+        <!-- Hero Banner Promo -->
+        <div class="p-5 mb-5 rounded-4 text-white bg-mauri-green-grad position-relative overflow-hidden shadow-lg">
+          <!-- Background Desert Pattern overlay -->
+          <div style="position: absolute; right: -50px; bottom: -50px; opacity: 0.15; width: 350px; height: 350px;">
+            <svg viewBox="0 0 100 100" fill="currentColor">
+              <polygon points="50,15 90,85 10,85" />
+            </svg>
+          </div>
+          
+          <div class="row align-items-center position-relative z-1">
+            <div class="col-lg-7">
+              <span class="badge bg-mauri-gold text-dark fw-bold mb-3 px-3 py-2 fs-7 rounded-pill">
+                🚀 1ère Plateforme de Livraison Locale
+              </span>
+              <h1 class="display-5 fw-extrabold mb-3 leading-tight">
+                La Gastronomie Mauritanienne <br>Livrée à Votre Porte !
+              </h1>
+              <p class="lead mb-4 opacity-90">
+                Vos restos préférés de Nouakchott en un clic. Mechoui, Tiéboudienne, Ataya et bien plus.
+              </p>
+              
+              <!-- Hero Search bar -->
+              <div class="position-relative w-100 max-w-500">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" class="form-control header-search shadow-sm" id="main-search" placeholder="Rechercher un restaurant, un plat..." onkeyup="filterRestaurants()">
+              </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center">
+              <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=450&auto=format&fit=crop&q=80" alt="Plat mauritanien" class="img-fluid rounded-4 shadow-lg border border-4 border-warning">
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories Section -->
+        <section class="mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold">Que voulez-vous manger aujourd'hui ?</h3>
+          </div>
+          <div class="category-container" id="categories-list">
+            <!-- Filled dynamically by JavaScript -->
+          </div>
+        </section>
+
+        <!-- Popular / Restaurants Section -->
+        <section class="mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold" id="restaurants-section-title">Restaurants partenaires disponibles</h3>
+            <span class="text-muted"><strong class="text-mauri-green" id="restaurants-count">0</strong> établissements à Nouakchott</span>
+          </div>
+          
+          <div class="row g-4" id="restaurants-grid">
+            <!-- Filled dynamically by JavaScript -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Client Sub-view: Restaurant Detail -->
+      <div id="client-view-restaurant-detail" class="client-subview container mt-4 d-none">
+        <button class="btn btn-mauri-secondary rounded-pill mb-4" onclick="showClientHome()">
+          <i class="bi bi-arrow-left me-2"></i> Retour aux restaurants
+        </button>
+
+        <div id="restaurant-detail-header">
+          <!-- Filled dynamically by JavaScript -->
+        </div>
+
+        <div class="row mt-5">
+          <div class="col-lg-8">
+            <h3 class="fw-bold mb-4">Le Menu</h3>
+            <div class="row g-4" id="restaurant-menu-grid">
+              <!-- Filled dynamically by JavaScript -->
+            </div>
+          </div>
+          
+          <!-- Sticky Sidebar Panel summary for Demo -->
+          <div class="col-lg-4">
+            <div class="card border-0 rounded-4 shadow-sm p-4 sticky-top" style="top: 100px;">
+              <h4 class="fw-bold mb-3 text-mauri-green border-bottom pb-2">Scénario de Démo</h4>
+              <p class="text-muted small">
+                Ajoutez des plats au panier ci-contre, puis validez. Vous pourrez suivre la commande en temps réel en alternant les rôles dans la <strong>Barre Démo</strong> du bas !
+              </p>
+              <div class="p-3 bg-light rounded-3">
+                <h6 class="fw-bold text-dark"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Comment tester :</h6>
+                <ol class="small ps-3 text-muted mb-0">
+                  <li>Ajoutez un <em>Thieboudienne</em> ou des <em>Brochettes</em>.</li>
+                  <li>Cliquez sur le panier en haut et confirmez.</li>
+                  <li>Allez sur l'onglet <strong>Restaurant</strong> pour accepter la commande.</li>
+                  <li>Allez sur l'onglet <strong>Livreur</strong> pour démarrer la livraison.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Sub-view: Order Tracking -->
+      <div id="client-view-tracking" class="client-subview container mt-4 d-none">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="card border-0 rounded-4 shadow-sm p-4 mb-4">
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                <div>
+                  <span class="badge bg-success mb-2 px-3 py-2 rounded-pill"><i class="bi bi-clock-history"></i> Suivi en Temps Réel</span>
+                  <h2 class="fw-bold text-mauri-green mb-0">Commande <span id="track-order-id">#MF-xxxx</span></h2>
+                </div>
+                <div class="text-end">
+                  <p class="text-muted mb-0">Temps estimé de livraison</p>
+                  <h3 class="fw-extrabold text-mauri-gold" id="track-eta">25 min</h3>
+                </div>
+              </div>
+
+              <div class="row">
+                <!-- Timeline status -->
+                <div class="col-md-5">
+                  <h4 class="fw-bold mb-4">Statut de la Commande</h4>
+                  
+                  <div class="timeline-item completed" id="track-step-received">
+                    <div class="timeline-icon"><i class="bi bi-check-lg"></i></div>
+                    <div class="timeline-content">
+                      <h6 class="timeline-title">Commande reçue</h6>
+                      <p class="text-muted small mb-0">Le restaurant a reçu votre demande</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item" id="track-step-preparing">
+                    <div class="timeline-icon"><i class="bi bi-egg-fried"></i></div>
+                    <div class="timeline-content">
+                      <h6 class="timeline-title">En préparation</h6>
+                      <p class="text-muted small mb-0">Votre repas est préparé par le chef</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item" id="track-step-delivering">
+                    <div class="timeline-icon"><i class="bi bi-bicycle"></i></div>
+                    <div class="timeline-content">
+                      <h6 class="timeline-title">En cours de livraison</h6>
+                      <p class="text-muted small mb-0" id="track-driver-name">Le livreur est en route</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item" id="track-step-delivered">
+                    <div class="timeline-icon"><i class="bi bi-house-heart"></i></div>
+                    <div class="timeline-content">
+                      <h6 class="timeline-title">Livrée !</h6>
+                      <p class="text-muted small mb-0">Bon appétit (Sahha !)</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Map Simulation -->
+                <div class="col-md-7 mt-4 mt-md-0">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold mb-0">Carte du Trajet</h4>
+                    <span class="badge bg-warning text-dark" id="map-simulation-tag">Simulation inactive</span>
+                  </div>
+                  
+                  <!-- Interactive SVG Map -->
+                  <div class="tracking-map-container">
+                    <div class="desert-grid"></div>
+                    <!-- Oasis decorative circles -->
+                    <div class="map-oasis" style="top: 20%; left: 30%; width: 120px; height: 120px;"></div>
+                    <div class="map-oasis" style="bottom: 15%; right: 10%; width: 160px; height: 160px;"></div>
+                    
+                    <svg class="tracking-svg" id="mapSvg">
+                      <!-- Base Roads / Paths -->
+                      <path d="M 60,60 Q 180,90 220,180 T 360,280" class="road-path" />
+                      <path d="M 60,60 Q 180,90 220,180 T 360,280" class="road-path-inner" />
+                      
+                      <!-- Live Progress Road -->
+                      <path d="M 60,60 Q 180,90 220,180 T 360,280" class="road-path-progress" id="roadProgress" />
+                      
+                      <!-- Restaurant Pin -->
+                      <g transform="translate(60, 60)" class="marker-point">
+                        <circle r="12" fill="var(--mauri-green)" opacity="0.3" class="marker-pulse"/>
+                        <circle r="6" fill="var(--mauri-green)" stroke="white" stroke-width="2"/>
+                        <text y="-14" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--mauri-green)">Restaurant</text>
+                      </g>
+                      
+                      <!-- Customer Pin -->
+                      <g transform="translate(360, 280)" class="marker-point">
+                        <circle r="12" fill="var(--mauri-gold)" opacity="0.3" class="marker-pulse"/>
+                        <circle r="6" fill="var(--mauri-gold)" stroke="white" stroke-width="2"/>
+                        <text y="-14" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--mauri-dark)">Maison (Vous)</text>
+                      </g>
+                    </svg>
+
+                    <!-- Animated Delivery Rider (absolute positioning via JS coordinates) -->
+                    <div class="delivery-bike-icon" id="deliveryBike" style="left: 60px; top: 60px; display: none;">
+                      <i class="bi bi-bicycle"></i>
+                    </div>
+                  </div>
+
+                  <div class="card mt-3 bg-light border-0">
+                    <div class="card-body p-3 d-flex align-items-center gap-3">
+                      <div class="fs-2 text-mauri-green"><i class="bi bi-info-circle-fill"></i></div>
+                      <div class="small text-muted">
+                        <strong>Simulation active</strong>: Allez dans la barre démo, activez l'onglet <strong>Restaurant</strong> pour valider la commande, puis <strong>Livreur</strong> pour lancer la course et voir la moto rouler en direct !
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!--            2. RESTAURANT PORTAL            -->
+    <!-- ========================================== -->
+    <div id="portal-restaurant" class="portal-section container mt-4 d-none">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <span class="badge bg-mauri-green text-white mb-2 px-3 py-2 rounded-pill">Espace Restaurateur Partner</span>
+          <h1 class="fw-bold mb-0">Tableau de Bord - <span id="rest-portal-name">Maison Jeloua</span></h1>
+        </div>
+        <div>
+          <select class="form-select border-mauri-gold" id="rest-portal-selector" onchange="changeRestaurantSession(this.value)">
+            <!-- Filled dynamically by JavaScript -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Commandes en Attente</span>
+            <h2 class="fw-extrabold text-danger" id="rest-stat-pending">0</h2>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Commandes Terminées aujourd'hui</span>
+            <h2 class="fw-extrabold text-success" id="rest-stat-completed">0</h2>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card gold">
+            <span class="text-muted d-block mb-1">Chiffre d'Affaires de la journée</span>
+            <h2 class="fw-extrabold text-mauri-green"><span id="rest-stat-revenue">0</span> MRU</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Live Orders List -->
+        <div class="col-lg-8">
+          <div class="card border-0 rounded-4 shadow-sm p-4 mb-4">
+            <h4 class="fw-bold mb-4 text-mauri-green"><i class="bi bi-bell-fill text-danger me-2"></i>Flux de commandes en direct</h4>
+            
+            <div class="table-responsive">
+              <table class="table table-hover align-middle orders-list-table">
+                <thead>
+                  <tr>
+                    <th>N° Commande</th>
+                    <th>Client / Quartier</th>
+                    <th>Articles</th>
+                    <th>Total</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rest-orders-table-body">
+                  <!-- Filled dynamically by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu view mock -->
+        <div class="col-lg-4">
+          <div class="card border-0 rounded-4 shadow-sm p-4">
+            <h4 class="fw-bold mb-3 text-mauri-green"><i class="bi bi-list-stars me-2"></i>Gestion du Menu</h4>
+            <p class="text-muted small">Activez/Désactivez la disponibilité des plats sur l'interface client en temps réel.</p>
+            <div class="list-group list-group-flush" id="rest-menu-mock-list">
+              <!-- Filled dynamically by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!--              3. DRIVER PORTAL              -->
+    <!-- ========================================== -->
+    <div id="portal-driver" class="portal-section container mt-4 d-none">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <span class="badge bg-dark text-warning mb-2 px-3 py-2 rounded-pill">Portail Course - Livreur Indépendant</span>
+          <h1 class="fw-bold mb-0">Espace Course - <span id="driver-portal-name">Ahmed Ould Babacar</span></h1>
+        </div>
+        <div>
+          <select class="form-select border-mauri-gold" id="driver-portal-selector" onchange="changeDriverSession(this.value)">
+            <!-- Filled dynamically by JavaScript -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Statut Livreur</span>
+            <span class="badge bg-success rounded-pill px-3 py-2 text-white"><i class="bi bi-check-circle-fill"></i> En Service</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Courses faites aujourd'hui</span>
+            <h2 class="fw-extrabold text-primary" id="driver-stat-completed">0</h2>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card gold">
+            <span class="text-muted d-block mb-1">Revenus du jour</span>
+            <h2 class="fw-extrabold text-success"><span id="driver-stat-earnings">0</span> MRU</h2>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Note moyenne</span>
+            <h2 class="fw-extrabold text-warning">4.9 ⭐</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Available Orders to deliver -->
+        <div class="col-lg-7">
+          <div class="card border-0 rounded-4 shadow-sm p-4 mb-4">
+            <h4 class="fw-bold mb-3 text-mauri-green"><i class="bi bi-geo-fill text-danger me-2"></i>Livraisons disponibles</h4>
+            <p class="text-muted small">Les commandes suivantes sont prêtes en restaurant. Acceptez-en une pour lancer la course.</p>
+            <div id="driver-available-deliveries" class="mt-4">
+              <!-- Dynamic listing -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Active delivery status & control panel -->
+        <div class="col-lg-5">
+          <div class="card border-0 rounded-4 shadow-sm p-4 bg-mauri-dark text-white">
+            <h4 class="fw-bold mb-3 text-warning border-bottom border-secondary pb-2"><i class="bi bi-play-circle-fill me-2"></i>Livraison Active</h4>
+            
+            <div id="driver-active-delivery-panel">
+              <!-- Loaded dynamically -->
+              <p class="text-secondary text-center py-4 my-2">Aucune livraison en cours actuellement. Veuillez accepter une course disponible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!--               4. ADMIN PORTAL              -->
+    <!-- ========================================== -->
+    <div id="portal-admin" class="portal-section container mt-4 d-none">
+      <span class="badge bg-danger text-white mb-2 px-3 py-2 rounded-pill">Espace Administrateur Global</span>
+      <h1 class="fw-bold mb-4">Console Super-Admin MauriFood</h1>
+
+      <!-- KPI metrics -->
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Volume Global des Commandes</span>
+            <h2 class="fw-extrabold text-primary" id="admin-stat-orders-count">0</h2>
+            <small class="text-success fw-bold"><i class="bi bi-arrow-up-short"></i> +12% cette heure</small>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card gold">
+            <span class="text-muted d-block mb-1">Revenus Bruts de la plateforme</span>
+            <h2 class="fw-extrabold text-mauri-green"><span id="admin-stat-revenue">0</span> MRU</h2>
+            <small class="text-success fw-bold"><i class="bi bi-arrow-up-short"></i> +8% (Frais plate-forme)</small>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Nombre d'Établissements Partenaires</span>
+            <h2 class="fw-extrabold text-dark" id="admin-stat-partners">6</h2>
+            <small class="text-muted">Restaurants actifs</small>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="stat-card">
+            <span class="text-muted d-block mb-1">Livreurs en Service</span>
+            <h2 class="fw-extrabold text-info" id="admin-stat-drivers">4</h2>
+            <small class="text-success fw-bold">100% opérationnels</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Visual simple CSS charts for demo -->
+        <div class="col-lg-6">
+          <div class="card border-0 rounded-4 shadow-sm p-4 h-100">
+            <h4 class="fw-bold mb-3 text-mauri-green">Répartition des Commandes par Heures</h4>
+            <p class="text-muted small">Visualisation de l'activité journalière (Simulation).</p>
+            
+            <div class="mini-chart-bar-container mt-4">
+              <div class="mini-chart-bar" style="height: 100%;">
+                <div class="mini-chart-bar-value" style="height: 20%;"></div>
+                <span class="position-absolute w-100 text-center" style="bottom: -22px; font-size: 0.7rem; color: #64748b;">11h</span>
+              </div>
+              <div class="mini-chart-bar" style="height: 100%;">
+                <div class="mini-chart-bar-value" style="height: 85%;"></div>
+                <span class="position-absolute w-100 text-center" style="bottom: -22px; font-size: 0.7rem; color: #64748b;">13h</span>
+              </div>
+              <div class="mini-chart-bar" style="height: 100%;">
+                <div class="mini-chart-bar-value" style="height: 40%;"></div>
+                <span class="position-absolute w-100 text-center" style="bottom: -22px; font-size: 0.7rem; color: #64748b;">16h</span>
+              </div>
+              <div class="mini-chart-bar" style="height: 100%;">
+                <div class="mini-chart-bar-value" style="height: 95%;"></div>
+                <span class="position-absolute w-100 text-center" style="bottom: -22px; font-size: 0.7rem; color: #64748b;">20h</span>
+              </div>
+              <div class="mini-chart-bar" style="height: 100%;">
+                <div class="mini-chart-bar-value" style="height: 70%;"></div>
+                <span class="position-absolute w-100 text-center" style="bottom: -22px; font-size: 0.7rem; color: #64748b;">22h</span>
+              </div>
+            </div>
+            <div class="mt-4 pt-2">
+              <span class="small text-muted"><i class="bi bi-clock-fill text-warning me-2"></i>Pic d'activité enregistré à 20h00 (Dîner).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card border-0 rounded-4 shadow-sm p-4 h-100">
+            <h4 class="fw-bold mb-4 text-mauri-green">Actions d'Administration (Démonstration)</h4>
+            <div class="d-flex flex-column gap-3">
+              <button class="btn btn-outline-success text-start py-3" onclick="simulateNewRegistration('restaurant')">
+                <i class="bi bi-shop me-2 fs-5"></i> Simuler l'adhésion d'un nouveau restaurant
+              </button>
+              <button class="btn btn-outline-warning text-dark text-start py-3" onclick="simulateNewRegistration('driver')">
+                <i class="bi bi-person-plus-fill me-2 fs-5"></i> Simuler le recrutement d'un livreur
+              </button>
+              <button class="btn btn-outline-danger text-start py-3" onclick="resetDemoState()">
+                <i class="bi bi-arrow-counterclockwise me-2 fs-5"></i> Réinitialiser toutes les données de la démo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Orders log for admins -->
+      <div class="card border-0 rounded-4 shadow-sm p-4 mt-4">
+        <h4 class="fw-bold mb-4 text-mauri-green">Journal Global de toutes les commandes du système</h4>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Restaurant</th>
+                <th>Client</th>
+                <th>Détails</th>
+                <th>Total</th>
+                <th>Livreur</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-log-body">
+              <!-- Filled dynamically by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!--               CART SIDEBAR                 -->
+  <!-- ========================================== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header d-flex justify-content-between align-items-center">
+      <h4 class="mb-0 fw-bold"><i class="bi bi-cart3 me-2"></i>Votre Panier</h4>
+      <button class="btn-close btn-close-white" onclick="toggleCart()"></button>
+    </div>
+    
+    <div class="cart-body" id="cartItemsContainer">
+      <!-- Dynamic cart items list -->
+    </div>
+    
+    <div class="cart-footer">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Sous-total</span>
+        <span class="fw-bold" id="cart-subtotal">0 MRU</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Frais de livraison</span>
+        <span class="fw-bold text-success" id="cart-delivery-fee">40 MRU</span>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between mb-4">
+        <span class="fs-5 fw-bold">Total Général</span>
+        <span class="fs-5 fw-extrabold text-mauri-green" id="cart-total">0 MRU</span>
+      </div>
+
+      <!-- Checkout inputs for interactive simulation -->
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Nom Complet Client</label>
+        <input type="text" class="form-control" id="checkout-customer-name" value="Mariem Mint Ahmed">
+      </div>
+      <div class="mb-4">
+        <label class="form-label small fw-bold">Numéro de Téléphone</label>
+        <input type="text" class="form-control" id="checkout-customer-phone" value="+222 46 99 88 77">
+      </div>
+
+      <button class="btn btn-mauri-gold w-100 py-3" onclick="processCheckout()">
+        <i class="bi bi-check2-circle me-2"></i> Confirmer la Commande
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 11000">
+    <div id="liveToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-bell-fill text-warning fs-5"></i>
+          <span id="toastMessage">Nouvelle notification !</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Mock Data and Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
